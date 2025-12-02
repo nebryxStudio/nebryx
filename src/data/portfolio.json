@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Helbeku",
+    "description": "A realtime tracker with episode-wise progress, insights, and discovery.",
+    "image": "/projects/helbeku.jpg",
+    "tags": ["Next.js", "Realtime", "Analytics"],
+    "url": "https://helbeku.vercel.app"
+  },
+  {
+    "title": "FlixClub",
+    "description": "Unified platform for movies, series & anime with watchlists and diaries.",
+    "image": "/projects/flixclub.jpg",
+    "tags": ["Next.js", "TMDB", "Full Stack"],
+    "url": "https://flixclub.vercel.app"
+  }
+]

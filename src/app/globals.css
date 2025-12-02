@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
+/* ------------------------------------------
+   Nebryx Obsidian Theme
+------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core palette */
+  --nebryx-black: #000000;
+  --nebryx-obsidian: #0d0b12;
+  --nebryx-purple: #6b21ff;
+  --nebryx-purple-soft: #8d3bff;
+  --nebryx-glow: rgba(139, 92, 246, 0.5);
+
+  /* Typography */
+  --foreground: #ffffff;
+  --background: var(--nebryx-black);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark Mode */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #ffffff;
+    --background: #000000;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tailwind Theme Extends */
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-obsidian: var(--nebryx-obsidian);
+  --color-neo-purple: var(--nebryx-purple);
+  --color-neo-purple-soft: var(--nebryx-purple-soft);
+  --color-glow: var(--nebryx-glow);
+
+  /* Shadows */
+  --shadow-glow-md: 0 0 40px var(--nebryx-glow);
+  --shadow-glow-lg: 0 0 80px var(--nebryx-glow);
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
 }
+
+/* Base Styles */
+body {
+  background: var(--nebryx-black);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Smooth Animations Globally */
+* {
+  transition: all 0.25s ease;
+}
+
+/* Hide Ugly Focus Ring for Mouse Users */
+:focus-visible {
+  outline: 2px solid var(--nebryx-purple) !important;
+  outline-offset: 4px;
+}
+
+/* Cinematic fog layer */
+.fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.01;
+  mix-blend-mode: screen;
+  animation: fogMove 24s infinite linear;
+}
+
+@keyframes fogMove {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(-3%, -2%, 0) scale(1.05); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+
+.premium-glass {
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.premium-glass:hover {
+  border-color: rgba(160, 90, 255, 0.25);
+  box-shadow: 0 0 5px rgba(160, 90, 255, 0.15);
+}
+
+.section-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 40%, black 60%, transparent);
+}
+
+
+/* ambient orb animation */
+@keyframes floatOrb {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-12px) scale(1.02); opacity: 0.85; }
+  100% { transform: translateY(0) scale(1); opacity: 0.7; }
+}
+.animate-orb { animation: floatOrb 6s ease-in-out infinite; }
+
+/* gradient utility (optional) */
+.bg-nebryx {
+  background: linear-gradient(90deg,var(--nebryx-purple),var(--nebryx-purple-2));
+}
+
+/* small helpers */
+.bg-obsidian { background: var(--obsidian-200); }
+
+
+
+
